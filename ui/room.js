@@ -8,6 +8,27 @@
   const seen = new Set();
   let S = null;
 
+  // Lucide icons (the set shadcn/ui uses), drawn from fixed markup only.
+  const ICONS = {
+    'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    'circle-check': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+    banknote: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+    'triangle-alert': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+    'pen-line': '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+  };
+  function icon(name) {
+    if (!ICONS[name]) return document.createTextNode('');
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '16', height: '16', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v);
+    s.style.cssText = 'vertical-align:-3px;margin-right:6px;flex:none';
+    s.innerHTML = ICONS[name]; // constant markup above, never user text
+    return s;
+  }
+  const withIcon = (cls, name, text) => { const n = el('span', cls); n.append(icon(name), text); return n; };
+
   const colour = (userId) => `who-${(S.members.findIndex((m) => m.id === userId) % 6) + 1}`;
   const safeLink = (url) => /^https:\/\/testnet\.snowtrace\.io\//.test(url);
   function linkTo(url, text) {
@@ -28,7 +49,7 @@
       const me = S.members.find((x) => x.isMe)?.id === m.from;
       const b = el('div', `msg-b ${me ? 'is-me' : m.from === 'bot' ? 'is-bot' : ''}`);
       if (!me) b.append(el('strong', m.from === 'bot' ? 'who-bot' : colour(m.from), m.name));
-      b.append(el('span', 'msg-text', m.text));
+      b.append(m.icon ? withIcon('msg-text', m.icon, m.text) : el('span', 'msg-text', m.text));
       if (m.link) b.append(linkTo(m.link.url, m.link.title));
       b.append(el('time', null, m.time));
       box.append(b);
@@ -66,14 +87,14 @@
     S.members.forEach((m) => {
       const li = el('li');
       const done = m.agreed || S.phase === 'live';
-      li.append(el('span', null, m.isMe ? `${m.name} (you)` : m.name), el('span', done ? 'ok' : 'wait', done ? 'Agreed ✓' : 'Waiting'));
+      li.append(el('span', null, m.isMe ? `${m.name} (you)` : m.name), done ? withIcon('ok', 'check', 'Agreed') : el('span', 'wait', 'Waiting'));
       status.append(li);
     });
     card.append(status);
 
     const me = S.members.find((m) => m.isMe);
     if (S.phase === 'review') {
-      const btn = el('button', 'btn-submit', me.agreed ? 'You agreed ✓' : `I agree to version ${v.n}`);
+      const btn = el('button', 'btn-submit', me.agreed ? 'You agreed' : `I agree to version ${v.n}`);
       btn.type = 'button';
       btn.disabled = me.agreed;
       btn.onclick = () => act(`${base}/agree`, { version: v.n });
@@ -81,7 +102,7 @@
     }
     if (S.chain) {
       const progress = el('ol', 'steps');
-      S.chain.steps.forEach((s) => { const li = el('li'); li.append(s.url ? linkTo(s.url, s.text) : el('span', null, s.text)); progress.append(li); });
+      S.chain.steps.forEach((s) => { const li = el('li'); li.append(icon(s.icon), s.url ? linkTo(s.url, s.text) : el('span', null, s.text)); progress.append(li); });
       if (S.phase === 'deploying') progress.append(el('li', 'working', 'Working…'));
       card.append(el('h3', null, 'Deployment'), progress);
       if (S.chain.contractAddress) {

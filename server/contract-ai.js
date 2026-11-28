@@ -47,7 +47,8 @@ function parseTerms(text, memberNames) {
     .map((m) => Number(m[1])).filter(validAmount);
 
   // "Sipho first, then Thandi." -> each piece names one member; stop at the sentence end.
-  const orderLine = src.match(/(?:payout\s+)?order\s*(?:is|:)\s*([^\n.]+)/i);
+  const orderLine = src.match(/(?:payout\s+)?order\s*(?:is|:)\s*([^\n.]+)/i)
+    || src.match(/([^\n.:]*\bfirst\b[^\n.]*)/i); // "Lerato first, then Thandi"
   const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const named = (orderLine ? orderLine[1].split(/,|→|->|\bthen\b|\band\b/i) : [])
     .map((piece) => memberNames.find((m) => new RegExp(`\\b${escape(m)}\\b`, "i").test(piece)))

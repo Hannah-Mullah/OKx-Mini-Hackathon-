@@ -32,6 +32,12 @@ describe("Contract terms", function () {
     expect(t.rules).to.deep.equal(["Late payment fine R50."]);
   });
 
+  it("reads 'Lerato first, then Thandi' without the word 'order'", function () {
+    const t = parseTerms("Thandi: R600 each a month. Lerato first, then Thandi. R50 fine if late.", ["Thandi", "Lerato"]);
+    expect(t.amountZar).to.equal(600);
+    expect(t.orderNames).to.deep.equal(["Lerato", "Thandi"]);
+  });
+
   it("uses Claude when a key is set, and keeps every member in the order", async function () {
     let sent;
     const fetchImpl = async (url, init) => {

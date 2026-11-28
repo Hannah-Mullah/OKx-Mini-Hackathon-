@@ -106,8 +106,14 @@ function createPlatform({ delay = 1100, chainMode = defaultChainMode, sendEmail 
   }
 
   // ------------------------------------------------------------- chat
+  // No emoji in the UI: a leading emoji becomes a Lucide icon name the room draws.
+  const ICON_FOR = { "📄": "file-text", "📜": "file-text", "✅": "circle-check", "🎉": "sparkles", "💸": "banknote", "⚠": "triangle-alert", "⛽": "wallet", "✍": "pen-line" };
+  function iconize(text) {
+    const m = String(text).match(/^(\p{Extended_Pictographic})️?\s*/u);
+    return m ? { text: text.slice(m[0].length), icon: ICON_FOR[m[1]] || "circle-check" } : { text };
+  }
   function post(s, msg) {
-    s.messages.push({ id: randomUUID(), time: now(), ...msg });
+    s.messages.push({ id: randomUUID(), time: now(), ...msg, ...(msg.text ? iconize(msg.text) : {}) });
     broadcast(s);
   }
   // Bot messages queue up, each with a typing indicator and a pause.
@@ -276,7 +282,7 @@ function createPlatform({ delay = 1100, chainMode = defaultChainMode, sendEmail 
     broadcast(s);
   }
   function step(s, chain, text, url) {
-    chain.steps.push({ text, url: url || null });
+    chain.steps.push({ ...iconize(text), url: url || null });
     botSay(s, text, url ? { link: { title: "View transaction", url } } : {});
   }
   const move = (chain, from, to, amount, url) => chain.transfers.push({ from, to, amount, url: url || null });

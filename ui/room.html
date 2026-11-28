@@ -25,9 +25,9 @@
       <div class="chat-body" id="messages" aria-live="polite"></div>
       <div class="typing" id="typing" hidden><span></span><span></span><span></span><em>Ayuuto is typing</em></div>
       <form class="chat-compose" id="compose">
-        <button type="button" class="mic" id="mic" aria-pressed="false" aria-label="Speak a message">🎤</button>
+        <button type="button" class="mic" id="mic" aria-pressed="false" aria-label="Speak a message"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
         <input id="text" maxlength="1000" autocomplete="off" placeholder="Message (try: propose)" aria-label="Message">
-        <button type="submit" class="send" aria-label="Send">➤</button>
+        <button type="submit" class="send" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
       </form>
       <p class="mic-hint" id="mic-hint" hidden></p>
     </section>
@@ -58,7 +58,7 @@
     </section>
   </main>
 
-  <dialog class="invite-dialog" id="dialog"><form method="dialog"><button class="btn-soft" aria-label="Close">✕ Close</button></form><div class="invite" id="invite"></div></dialog>
+  <dialog class="invite-dialog" id="dialog"><form method="dialog"><button class="btn-soft" aria-label="Close">Close</button></form><div class="invite" id="invite"></div></dialog>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script src="platform-common.js"></script>

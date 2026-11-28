@@ -15,7 +15,7 @@
     else $('connect').focus();
   }
   function connected(address) {
-    $('wallet-state').textContent = 'Connected ✓';
+    $('wallet-state').textContent = 'Connected';
     $('wallet-box').classList.add('is-on');
     $('wallet-addr').textContent = address;
     $('connect').hidden = true;

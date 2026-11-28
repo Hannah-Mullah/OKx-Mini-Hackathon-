@@ -58,7 +58,7 @@ async function showInvite(box, id, name) {
   const copy = el('button', 'btn-soft', 'Copy link');
   copy.type = 'button';
   copy.onclick = async () => {
-    try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied ✓'; }
+    try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied'; }
     catch { getSelection().selectAllChildren(link); copy.textContent = 'Press Ctrl+C'; }
   };
   const share = el('a', 'btn-soft btn-wa', 'Share on WhatsApp');
