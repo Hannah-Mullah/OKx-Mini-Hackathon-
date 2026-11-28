@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stokvel Vault</title>
+  <link rel="stylesheet" href="stokvel.css">
+  <style>
+    [hidden] { display: none !important; }
+    .back-btn { display: none; }
+    .row__name .bot-tag { vertical-align: middle; }
+    .bubble__text { white-space: pre-wrap; }
+    .tx-link { display: inline-block; margin-top: 4px; color: var(--accent-strong); font-weight: 500; text-decoration: none; font-size: var(--fs-sm); }
+    .tx-link:hover { text-decoration: underline; }
+    .composer.is-disabled input::placeholder { color: var(--text-secondary); }
+    /* Phone: one screen at a time, like the WhatsApp app */
+    @media (max-width: 700px) {
+      .app[data-view="list"] .list { display: flex; }
+      .app[data-view="list"] .convo { display: none; }
+      .back-btn { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app" data-view="list">
+    <nav class="rail" aria-label="Main">
+      <button class="rail__btn" aria-current="true" aria-label="Chats">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z" opacity=".9"/></svg>
+      </button>
+      <button class="rail__btn" id="themeToggle" aria-label="Toggle dark mode" style="margin-top:auto">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <div class="avatar avatar--sm rail__me" id="meAvatar" aria-label="You">?</div>
+    </nav>
+
+    <aside class="list" aria-label="Chats">
+      <div class="list__head"><h1 class="list__title">Chats</h1></div>
+      <ul class="list__items">
+        <li class="row" data-chat="group" tabindex="0">
+          <div class="avatar">MF</div>
+          <div style="min-width:0">
+            <p class="row__name">Mokoena Family Stokvel</p>
+            <p class="row__preview" data-preview="group">Tap to open the group</p>
+          </div>
+          <div class="row__meta" data-meta="group"><span class="badge" data-badge="group" hidden></span></div>
+        </li>
+        <li class="row" data-chat="dm" tabindex="0">
+          <div class="avatar">SV</div>
+          <div style="min-width:0">
+            <p class="row__name">Stokvel Vault <span class="bot-tag">bot</span></p>
+            <p class="row__preview" data-preview="dm">Your private chat with the bot</p>
+          </div>
+          <div class="row__meta" data-meta="dm"><span class="badge" data-badge="dm" hidden></span></div>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="convo">
+      <header class="convo__head">
+        <button class="icon-btn back-btn" id="back" aria-label="Back to chats">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="avatar avatar--md" id="headAvatar">MF</div>
+        <div style="min-width:0;flex:1">
+          <h2 class="convo__title" id="headTitle">Mokoena Family Stokvel</h2>
+          <p class="convo__sub" id="headSub"></p>
+        </div>
+        <span class="cap" id="memberCap"></span>
+      </header>
+      <section class="messages" id="messages" aria-live="polite"></section>
+      <form class="composer" id="composer" autocomplete="off">
+        <input id="input" placeholder="Type a message" aria-label="Message">
+        <button type="submit" class="icon-btn icon-btn--send" aria-label="Send">
+          <svg class="i-send" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg>
+          <svg class="i-mic" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <form method="dialog">
+      <div class="sheet__head">
+        <button class="icon-btn" value="cancel" aria-label="Close">✕</button>
+        <h3 class="sheet__title" id="sheetTitle"></h3>
+        <span style="width:40px"></span>
+      </div>
+      <div id="sheetBody"></div>
+      <div class="sheet__foot">
+        <button class="sheet__send" id="sheetSend" disabled aria-label="Send selection">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg>
+        </button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

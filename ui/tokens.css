@@ -1,0 +1,89 @@
+/* Design tokens — see STYLE-GUIDE.md. Values measured from super.money's computed styles. */
+@import url("https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Figtree:wght@400;500;600&display=swap");
+
+:root {
+  /* Colour */
+  --color-primary: #4d43fe;
+  --gradient-primary: linear-gradient(108deg, #746cfb 5%, #4137fa 104%);
+  --gradient-primary-strong: linear-gradient(114deg, #5b52ff -9%, #2f24ff 102%);
+  --color-ink: #1b1b1b;
+  --color-ink-muted: rgba(27, 27, 27, 0.65);
+  --color-ink-faint: #adacbe;
+  --color-on-primary: #ffffff;
+  --color-on-primary-muted: rgba(255, 255, 255, 0.6);
+  --color-on-primary-soft: rgba(255, 255, 255, 0.8);
+  --color-surface: #ffffff;
+  --color-tint-1: #f5f8ff;
+  --color-tint-2: #eef4fe;
+  --color-tint-3: #e0eaff;
+  --color-border: #eaecf0; /* site name: --gray200 */
+  --color-primary-50: #dbe1ff; /* site name: --superBlue50 */
+  --color-accent-lavender: #b9b6f2;
+  --color-overlay: rgba(27, 27, 27, 0.3); /* scrim behind the menu */
+  --color-focus-ring: #4d43fe4d; /* primary at 30% */
+
+  /* Type */
+  --font-sans: "Anek Latin", system-ui, sans-serif;
+  --font-ui: "Figtree", system-ui, sans-serif;
+  /* Full size ladder seen on the site */
+  --fs-14: 14px; --fs-16: 16px; --fs-20: 20px; --fs-22: 22px; --fs-24: 24px;
+  --fs-28: 28px; --fs-32: 32px; --fs-67: 67px; --fs-72: 72px; --fs-96: 96px;
+  --fs-100: 100px; --fs-130: 130px; --fs-240: 240px; /* 130/240 = decorative giant words */
+  --text-mega: 700 var(--fs-240)/0.8 var(--font-sans);
+  --text-display-2xl: 700 var(--fs-130)/0.8 var(--font-sans);
+  --text-display-xl: 700 96px/0.75 var(--font-sans);
+  --text-display: 700 64px/0.625 var(--font-sans);
+  --text-h2: 500 32px/1.2 var(--font-sans);
+  --text-h3: 500 24px/1.2 var(--font-sans);
+  --text-title: 600 22px/1.2 var(--font-sans);
+  --text-lead: 400 20px/1.2 var(--font-sans);
+  --text-body: 400 16px/26px var(--font-sans);
+  --text-small: 500 14px/1.2 var(--font-sans);
+
+  /* Layout */
+  --container: 1024px;
+  --container-text: 700px;
+  --container-narrow: 500px;
+  --section-pad-y: 150px;
+  --header-h: 92px;
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-round: 100px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 6px 16px rgba(74, 58, 255, 0.1);
+  --shadow-neutral: 0 8px 24px #1018281a;
+  --shadow-glow: 0 8px 28px rgba(41, 30, 255, 0.45);
+  --ring: 0 0 0 2px var(--color-focus-ring); /* focus-visible ring */
+  --blur-header: blur(12px);
+  --blur-soft: blur(4px);
+
+  /* Floating-element idle animation (cards/phones bob up and down) */
+  --float-x: 0px;
+  --float-y: -16px;
+  --float-rot: 0deg;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 1s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(var(--float-x), var(--float-y)) rotate(var(--float-rot)); }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --text-display-xl: 700 56px/0.9 var(--font-sans);
+    --text-display: 700 40px/0.95 var(--font-sans);
+    --section-pad-y: 80px;
+  }
+}

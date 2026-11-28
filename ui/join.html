@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the Stokvel</title>
+  <link rel="stylesheet" href="stokvel.css">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; background: var(--bg-chat); }
+    form { background: var(--bg-panel); border-radius: 16px; box-shadow: var(--shadow-card); padding: 24px; width: min(400px, calc(100% - 32px)); display: grid; gap: 14px; }
+    h1 { margin: 0; font-size: 22px; }
+    p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+    label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+    input { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-panel-alt); color: var(--text-primary); }
+    button { border: 0; border-radius: 999px; padding: 12px; background: var(--accent); color: var(--text-on-accent); font-weight: 600; font-size: 16px; }
+    .error { color: var(--status-fail); min-height: 1em; }
+  </style>
+</head>
+<body>
+  <form id="form">
+    <h1>Join Mokoena Family Stokvel</h1>
+    <p>You'll join the group chat. The contract is sent to you here and by email.</p>
+    <label>Your name <input name="name" required maxlength="30" autocomplete="given-name"></label>
+    <label>Email <input name="email" type="email" maxlength="100" autocomplete="email"></label>
+    <button>Join group</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+  <script>
+    document.getElementById("form").onsubmit = async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      const r = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const body = await r.json();
+      if (!r.ok) return (document.getElementById("error").textContent = body.error);
+      try { localStorage.setItem("stokvelMember", body.id); } catch {}
+      location.href = `live.html?member=${body.id}`;
+    };
+  </script>
+</body>
+</html>

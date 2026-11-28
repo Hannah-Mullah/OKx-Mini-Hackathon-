@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stokvel Contract</title>
+  <link rel="stylesheet" href="stokvel.css">
+  <style>
+    body { background: var(--bg-chat); padding: 16px; min-height: 100vh; }
+    main { max-width: 560px; margin: 0 auto; display: grid; gap: 12px; }
+    .rules { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+    .stale { background: var(--status-pending); color: #000; border-radius: 8px; padding: 8px 12px; }
+    a.back { color: var(--accent-strong); }
+  </style>
+</head>
+<body>
+  <main id="main"><p>Loading…</p></main>
+  <script>
+    const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+    const v = new URLSearchParams(location.search).get("v");
+    fetch(`/api/contract?v=${encodeURIComponent(v || "")}`).then((r) => r.json()).then((c) => {
+      const main = document.getElementById("main");
+      if (c.error) return main.replaceChildren(el("p", null, c.error));
+      const card = el("div", "card");
+      card.append(el("div", "card__head", `Stokvel contract v${c.n}`));
+      const body = el("div", "card__body");
+      body.append(el("div", "card__amount", `R${c.amountZar} / month`));
+      const kv = (k, val) => { const r = el("div", "kv"); r.append(el("dt", null, k), el("dd", null, val)); return r; };
+      body.append(kv("Members", c.members.map((m) => m.name).join(", ")), kv("Payout order", c.members.map((m) => m.name).join(" → ")), kv("Last changed by", c.changedBy));
+      const ul = el("ul", "rules"); c.rules.forEach((r) => ul.append(el("li", null, r)));
+      body.append(el("strong", null, "Rules"), ul);
+      if (c.n === c.latest) {
+        const st = el("ul", "members");
+        c.members.forEach((m) => { const li = el("li"); li.append(el("span", null, m.name), el("span", `status ${m.agreed ? "status--ok" : "status--pending"}`, m.agreed ? "Agreed" : "Waiting")); st.append(li); });
+        body.append(el("strong", null, "Agreement"), st);
+      }
+      card.append(body);
+      main.replaceChildren(...(c.n !== c.latest ? [el("p", "stale", `This is an old version. The latest is v${c.latest}.`)] : []), card);
+      const back = el("a", "back", "← Back to chat"); back.href = "javascript:history.back()"; main.append(back);
+    });
+  </script>
+</body>
+</html>

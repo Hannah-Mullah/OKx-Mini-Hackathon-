@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — Stokvel Vault</title>
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="platform.css">
+</head>
+<body class="app-page">
+  <header class="app-bar">
+    <a class="logo" href="dashboard.html"><span class="logo-mark" aria-hidden="true">SV</span><span class="logo-word">stokvel<span>vault</span></span></a>
+    <div class="app-user"><span id="who"></span><button class="btn-soft" id="signout" type="button">Sign out</button></div>
+  </header>
+
+  <main class="dash">
+    <section class="dash-hero">
+      <div>
+        <p class="dash-hello" id="hello">Hello</p>
+        <h1 class="dash-title">Your stokvels</h1>
+      </div>
+      <div class="dash-wallet"><span>Wallet connected</span><code id="wallet"></code></div>
+    </section>
+
+    <ul class="stokvel-grid" id="list" aria-live="polite"></ul>
+
+    <div class="dash-cols">
+      <section class="panel-card">
+        <h2 class="form-title">Create a new stokvel</h2>
+        <form id="create">
+          <div class="field"><label class="label" for="name">Stokvel name</label>
+            <input class="input" id="name" name="name" required maxlength="40" placeholder="e.g. Mokoena Family Stokvel"></div>
+          <div class="field"><label class="label" for="amount">Monthly amount (rand)</label>
+            <input class="input" id="amount" name="amountZar" type="number" min="50" max="100000" step="50" value="200" required></div>
+          <p class="error" id="create-error" role="alert"></p>
+          <button class="btn-submit" type="submit">Create and invite</button>
+        </form>
+      </section>
+      <section class="panel-card invite" id="invite" tabindex="-1" hidden></section>
+    </div>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="platform-common.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

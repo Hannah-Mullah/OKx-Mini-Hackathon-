@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="faceG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#fdb73e"/><stop offset="1" stop-color="#e09a22"/>
+    </linearGradient>
+    <linearGradient id="edgeG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d98e1c"/><stop offset="1" stop-color="#a86a10"/>
+    </linearGradient>
+    <radialGradient id="shadowG"><stop offset="0" stop-color="rgba(30,20,120,.35)"/><stop offset="1" stop-color="rgba(30,20,120,0)"/></radialGradient>
+  </defs>
+  <ellipse cx="150" cy="278" rx="62.7" ry="10" fill="url(#shadowG)"/>
+  <ellipse cx="166.9" cy="157.51754096628727" rx="37.6" ry="110" fill="url(#edgeG)"/>
+  <rect x="150.0" y="47.51754096628727" width="16.9" height="220" fill="url(#edgeG)"/>
+  <ellipse cx="150" cy="157.51754096628727" rx="37.6" ry="110" fill="url(#faceG)"/>
+  <ellipse cx="150" cy="157.51754096628727" rx="25.6" ry="74.80000000000001" fill="#e9a52a"/>
+       <path d="M138.71333527025294 157.51754096628727 l7.524443153164713 22 l15.048886306329425 -44" stroke="#fff3d6" stroke-width="10"
+             fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="136.8" cy="108.01754096628727" rx="8.3" ry="13.2" fill="rgba(255,255,255,.45)"/>
+</svg>

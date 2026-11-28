@@ -1,0 +1,25 @@
+{
+  "name": "team1-okx-mini-hackathon-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Starter project for the Team1 x OKX Mini Hackathon: write, test and deploy a smart contract to Avalanche Fuji.",
+  "scripts": {
+    "check": "hardhat run scripts/check.js --network fuji",
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy.js --network fuji",
+    "interact": "hardhat run scripts/interact.js --network fuji",
+    "demo": "node server/server.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "2.1.2",
+    "@nomicfoundation/hardhat-ethers": "3.1.4",
+    "chai": "4.5.0",
+    "dotenv": "16.4.7",
+    "ethers": "6.14.4",
+    "hardhat": "2.30.0"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

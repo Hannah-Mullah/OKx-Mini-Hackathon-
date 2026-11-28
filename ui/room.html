@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group — Stokvel Vault</title>
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="platform.css">
+</head>
+<body class="app-page room-page">
+  <header class="app-bar">
+    <a class="logo" href="dashboard.html"><span class="logo-mark" aria-hidden="true">SV</span><span class="logo-word">stokvel<span>vault</span></span></a>
+    <div class="app-user"><span id="who"></span><button class="btn-soft" id="invite-open" type="button">Invite</button><a class="btn-soft" href="dashboard.html">Dashboard</a></div>
+  </header>
+
+  <nav class="tabs" aria-label="Panels">
+    <button type="button" data-tab="chat" aria-pressed="true">Chat</button>
+    <button type="button" data-tab="contract" aria-pressed="false">Contract</button>
+    <button type="button" data-tab="money" aria-pressed="false">Money</button>
+  </nav>
+
+  <main class="room">
+    <section class="pane chat" data-pane="chat" aria-label="Group chat">
+      <div class="chat-head"><div class="cp-avatar" id="avatar"></div><div><h1 id="group-name">Loading…</h1><p id="group-sub"></p></div></div>
+      <div class="chat-body" id="messages" aria-live="polite"></div>
+      <div class="typing" id="typing" hidden><span></span><span></span><span></span><em>Stokvel Vault is typing</em></div>
+      <form class="chat-compose" id="compose">
+        <button type="button" class="mic" id="mic" aria-pressed="false" aria-label="Speak a message">🎤</button>
+        <input id="text" maxlength="1000" autocomplete="off" placeholder="Message (try: propose)" aria-label="Message">
+        <button type="submit" class="send" aria-label="Send">➤</button>
+      </form>
+      <p class="mic-hint" id="mic-hint" hidden></p>
+    </section>
+
+    <section class="pane contract" data-pane="contract" aria-label="Contract">
+      <h2>Contract</h2>
+      <div id="contract-view"></div>
+      <details class="paste" id="paste-box" open>
+        <summary>Draft a contract</summary>
+        <label class="label" for="paste">Paste a whole contract, or load a text file</label>
+        <textarea class="input" id="paste" rows="5" maxlength="20000" placeholder="Contribution: R200 per month&#10;Payout order: Nomsa, Sipho&#10;- R20 late fee if you pay after the 1st"></textarea>
+        <input type="file" id="file" accept=".txt,.md,text/plain" aria-label="Load a text file">
+        <div class="invite-actions">
+          <button type="button" class="btn-soft btn-solid" id="draft-text">Draft from this text</button>
+          <button type="button" class="btn-soft" id="draft-chat">Draft from our chat</button>
+        </div>
+        <p class="hint" id="ai-note"></p>
+      </details>
+      <p class="error" id="contract-error" role="alert"></p>
+    </section>
+
+    <section class="pane money" data-pane="money" aria-label="Accounts and transfers">
+      <h2>Money</h2>
+      <p class="mode" id="mode">Nothing deployed yet</p>
+      <ul class="accounts" id="accounts"></ul>
+      <h3>Transfers</h3>
+      <ol class="transfers" id="transfers"></ol>
+    </section>
+  </main>
+
+  <dialog class="invite-dialog" id="dialog"><form method="dialog"><button class="btn-soft" aria-label="Close">✕ Close</button></form><div class="invite" id="invite"></div></dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="platform-common.js"></script>
+  <script src="room.js"></script>
+</body>
+</html>

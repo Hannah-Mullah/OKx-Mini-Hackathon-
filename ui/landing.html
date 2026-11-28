@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stokvel Vault — a promise that keeps itself</title>
+  <meta name="description" content="Stokvel Vault turns your stokvel's rules into a smart contract on Avalanche, run from your WhatsApp group. Rules everyone can see. Money no one person holds.">
+  <link rel="stylesheet" href="landing.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Reusable original art -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3aeff"/><stop offset="1" stop-color="#7d76ff"/></linearGradient>
+      <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a51ff"/><stop offset="1" stop-color="#3b31f0"/></linearGradient>
+      <linearGradient id="cubeRight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3127e6"/><stop offset="1" stop-color="#1d14b8"/></linearGradient>
+      <linearGradient id="coinFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#fdb73e"/><stop offset="1" stop-color="#e09a22"/></linearGradient>
+      <linearGradient id="coinEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98e1c"/><stop offset="1" stop-color="#a86a10"/></linearGradient>
+      <symbol id="cube" viewBox="0 0 100 110">
+        <polygon points="50,0 100,27 50,54 0,27" fill="url(#cubeTop)"/>
+        <polygon points="0,27 50,54 50,110 0,83" fill="url(#cubeLeft)"/>
+        <polygon points="100,27 50,54 50,110 100,83" fill="url(#cubeRight)"/>
+        <polyline points="0,27 50,54 100,27" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
+        <polygon points="50,6 86,26 50,46 14,26" fill="rgba(255,255,255,.12)"/>
+      </symbol>
+      <symbol id="coin" viewBox="0 0 100 100">
+        <ellipse cx="56" cy="50" rx="34" ry="42" fill="url(#coinEdge)"/>
+        <rect x="46" y="8" width="10" height="84" fill="url(#coinEdge)"/>
+        <ellipse cx="46" cy="50" rx="34" ry="42" fill="url(#coinFace)"/>
+        <ellipse cx="46" cy="50" rx="22" ry="29" fill="none" stroke="#fff3d6" stroke-width="4"/>
+        <text x="46" y="60" text-anchor="middle" font-size="28" font-weight="700" fill="#fff3d6" font-family="system-ui">R</text>
+        <ellipse cx="34" cy="26" rx="8" ry="5" fill="rgba(255,255,255,.5)" transform="rotate(-30 34 26)"/>
+      </symbol>
+      <symbol id="lock" viewBox="0 0 100 110">
+        <path d="M28 48 V32 a22 22 0 0 1 44 0 V48" fill="none" stroke="#c9ccd9" stroke-width="10"/>
+        <rect x="14" y="46" width="72" height="60" rx="14" fill="url(#cubeLeft)"/>
+        <rect x="14" y="46" width="72" height="60" rx="14" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"/>
+        <circle cx="50" cy="72" r="8" fill="#fff"/><rect x="47" y="76" width="6" height="14" rx="3" fill="#fff"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Stokvel Vault home">
+      <span class="logo-mark" aria-hidden="true">SV</span>
+      <span class="logo-word">stokvel<span>vault</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="sr-only">Open menu</span>
+      <span class="menu-toggle-bars" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <div class="menu" id="site-menu" hidden>
+    <nav aria-label="Main">
+      <ul class="menu-links">
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#insight">The insight</a></li>
+        <li><a href="#solution">How it works</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="index.html">Try the demo</a></li>
+      </ul>
+    </nav>
+    <p class="menu-foot">Built on <a href="https://www.avax.network/" rel="noopener">Avalanche</a> · Fuji testnet</p>
+  </div>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero" id="top" data-dark>
+      <div class="hero-gradient" aria-hidden="true"></div>
+      <svg class="deco deco-coin float" style="--float-y:-14px;--float-rot:-8deg" aria-hidden="true"><use href="#coin"/></svg>
+      <svg class="deco deco-cube float" style="--float-y:-18px;animation-delay:-2s" aria-hidden="true"><use href="#cube"/></svg>
+      <svg class="deco deco-lock float" style="--float-y:-12px;--float-rot:6deg;animation-delay:-1s" aria-hidden="true"><use href="#lock"/></svg>
+
+      <div class="hero-inner">
+        <p class="hero-lead">A stokvel was always a promise.</p>
+        <h1 class="hero-title">Stokvel Vault</h1>
+        <p class="hero-lead">We made one that keeps itself.</p>
+        <a class="qr-cta" href="signin.html" data-signup-link>
+          <span class="qr-real" data-qr aria-hidden="true"></span>
+          <span>Sign up<br>your stokvel</span>
+        </a>
+      </div>
+      <p class="hero-foot">Rules everyone can see. Money no one person holds.</p>
+    </section>
+
+    <!-- 2. Payout day (pinned) -->
+    <section class="cashback" id="problem" data-story>
+      <div class="cashback-stage">
+        <div class="cashback-head">
+          <h2 class="h-72 text-primary">Payout day.</h2>
+          <p class="sub-32">And the money isn't there.</p>
+        </div>
+        <div class="rings" aria-hidden="true">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+          <svg class="ring-text" viewBox="0 0 600 600">
+            <defs><path id="ringPath" d="M300,300 m-250,0 a250,250 0 1,1 500,0 a250,250 0 1,1 -500,0"/></defs>
+            <text><textPath href="#ringPath">ONE TREASURER · ONE WHATSAPP GROUP · ONE HANDSHAKE · ONE TREASURER · ONE WHATSAPP GROUP ·</textPath></text>
+          </svg>
+          <svg class="ring-cube rc-1"><use href="#coin"/></svg>
+          <svg class="ring-cube rc-2"><use href="#coin"/></svg>
+          <svg class="ring-cube rc-3"><use href="#cube"/></svg>
+          <svg class="ring-cube rc-4"><use href="#cube"/></svg>
+          <div class="chat-phone">
+            <p class="cp-head"><span class="cp-avatar">MS</span>Mamelodi Stokvel</p>
+            <p class="bubble b-in b1"><b>Thandi</b>Payout day! 🎉 Who's first?</p>
+            <p class="bubble b-in b2"><b>Nomsa</b>It's me this month 🙏</p>
+            <p class="bubble b-in b3"><b>Nomsa</b>Treasurer? The account is empty…</p>
+            <p class="bubble b-in b4"><b>Lerato</b>She stopped depositing in March 😞</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Story -->
+    <section class="story-section">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <p class="lead-32">A member like Nomsa</p>
+          <p class="story-text">paid <b>R500</b> into her stokvel every month for a year. Twelve women, one WhatsApp group, one treasurer. Everyone trusted her, and nobody checked, <b>because nobody could check.</b></p>
+        </div>
+        <article class="case-card">
+          <p class="case-kicker">This isn't rare</p>
+          <p class="case-big">11 months</p>
+          <p class="case-text">In 2018 a stokvel treasurer was charged after making no deposits for eleven months. Her members lost about <b>R90,000</b>.</p>
+          <a class="case-src" href="https://www.timeslive.co.za/news/south-africa/2018-12-19-stokvel-treasurer-charged-with-stealing-r90000-from-members/" rel="noopener">TimesLive, 19 Dec 2018 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Numbers -->
+    <article class="panel panel-dark numbers" data-dark>
+      <p class="lead-32 numbers-lead">Stokvels are how South Africa saves.</p>
+      <ul class="stats">
+        <li><b>11M+</b><span>people belong to a stokvel</span></li>
+        <li><b>R50bn</b><span>saved every year</span></li>
+        <!-- [VERIFY] 810,000 is NASASA's 2022 registered figure; confirm on nasasa.co.za before presenting. -->
+        <li><b>810k</b><span>stokvels already organised</span></li>
+      </ul>
+      <p class="numbers-note">NASASA estimates</p>
+      <p class="numbers-punch">That's R50 billion protected by a WhatsApp group and a handshake.</p>
+    </article>
+
+    <!-- 5. Insight -->
+    <section class="insight" id="insight">
+      <div class="container center">
+        <p class="sub-32">So why, after a hundred years, does a stokvel still depend on one person?</p>
+        <div class="causes">
+          <article class="cause">
+            <span class="cause-n">1</span>
+            <h3>The rules live in people's heads</h3>
+            <p>Agreed in a voice note, scattered across a chat, remembered differently by every member when there's a dispute.</p>
+          </article>
+          <article class="cause">
+            <span class="cause-n">2</span>
+            <h3>The money sits with one person</h3>
+            <p>Usually the treasurer's account. Members only find out something is wrong on payout day.</p>
+          </article>
+        </div>
+        <p class="insight-small">Stokvels don't have a savings problem.</p>
+        <h2 class="h-100 text-primary">They have a trust problem.</h2>
+        <p class="sub-24 insight-sub">And trust doesn't come from a bank. It comes from rules that everyone can see and nobody can change alone.</p>
+      </div>
+    </section>
+
+    <!-- 6. Solution (pinned): WhatsApp chat -->
+    <section class="scan" id="solution" data-dark data-story>
+      <div class="scan-stage">
+        <div class="scan-inner">
+          <div class="scan-copy">
+            <p class="lead-32">That's what Stokvel Vault does,</p>
+            <h2 class="h-72">right where stokvels already live.</h2>
+            <p class="scan-sub">On WhatsApp. No app to download.</p>
+          </div>
+          <div class="scan-art" aria-hidden="true">
+            <div class="wa-phone">
+              <div class="wa-head"><span class="cp-avatar">MF</span><span><b>Mokoena Family Stokvel</b><small>Stokvel Vault, Thandi, Sipho, You</small></span></div>
+              <div class="wa-body">
+                <p class="wa wa-bot w1"><b>Stokvel Vault</b>📄 Proposed terms: R200 each month · due the 25th · 6 members · payout order Thandi → Sipho → Lerato…</p>
+                <p class="wa wa-me w2">agree</p>
+                <p class="wa wa-bot w3"><b>Stokvel Vault</b>✅ 5 of 6 approved. Contract deployed on Avalanche.</p>
+                <p class="wa wa-me w4">pay 200</p>
+                <p class="wa wa-bot w5"><b>Stokvel Vault</b>💸 Payment recorded. <u>View on Snowtrace</u></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Two fixes -->
+    <section class="products">
+      <div class="container center fixes-head">
+        <h2 class="h-100 text-primary">Two causes. Two fixes.</h2>
+        <p class="sub-32">Same group chat. Same rules. But now the rules enforce themselves.</p>
+      </div>
+
+      <article class="panel panel-light fix">
+        <p class="fix-n">Fix 1</p>
+        <h3 class="h-100 text-gradient">Rules you can see</h3>
+        <ol class="fix-steps">
+          <li><b>Agree in the chat.</b> Members set the amount, deadline, number of members and payout order with the Stokvel Vault bot, in their own group.</li>
+          <li><b>Fill a fixed template.</b> The bot puts those choices into a tested smart-contract template. It never writes new code.</li>
+          <li><b>Read it in plain language.</b> Every member sees the final terms before anything goes live.</li>
+          <li><b>Approve together.</b> Nothing deploys until enough of the group has approved.</li>
+        </ol>
+        <p class="fix-def"><b>Smart contract:</b> a small program that holds money and follows only the rules written into it.</p>
+      </article>
+
+      <article class="panel panel-dark fix fix-dark" data-dark data-progress>
+        <p class="fix-n">Fix 2</p>
+        <h3 class="h-100">Money no one holds</h3>
+        <p class="panel-sub">The contract runs on the Avalanche blockchain. Members pay from their own wallets, and no treasurer holds the money. Every payment is public, so any member can check from their phone, any day, that everyone has paid.</p>
+        <div class="round" aria-label="How one round works">
+          <div class="round-step"><code>accept()</code><span>Each member signs the agreed terms</span></div>
+          <div class="round-step"><code>contribute()</code><span>Pay the exact amount, once per round</span></div>
+          <div class="round-step"><code>payout()</code><span>Once everyone has paid, one tap sends the pot to the member whose turn it is, and nobody else</span></div>
+          <div class="round-step"><code>Snowtrace</code><span>Every payment is on the public record</span></div>
+        </div>
+        <div class="seq fix-coin" data-progress aria-hidden="true">
+          <canvas class="seq-canvas" width="300" height="300" data-seq="assets/seq/coin/coin-{i}.svg" data-frames="36" data-pad="3" hidden></canvas>
+          <svg class="seq-fallback"><use href="#coin"/></svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- 8. Scale -->
+    <section class="scale">
+      <div class="container center">
+        <p class="sub-32">And this is just the beginning.</p>
+        <h2 class="h-100 text-primary">Every group brings the next.</h2>
+        <ul class="scale-grid">
+          <li><b>Up to 8</b><span>members per vault today. Each member belongs to other stokvels, so each group introduces us to the next.</span></li>
+          <li><b>0 apps</b><span>to download. It's WhatsApp, which members already use every day.</span></li>
+          <li><b>1 template</b><span>reused by every group, so there's no contract to write and the cost per new group is close to zero.</span></li>
+        </ul>
+        <p class="scale-punch">810,000 stokvels, already organised, already saving, already on WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="container-faq">
+        <h2 class="h-72 center">FAQs</h2>
+        <div class="faq">
+          <details class="faq-item" open>
+            <summary>Most members don't have a crypto wallet. Who will actually use this?<span class="faq-btn" aria-hidden="true"></span></summary>
+            <p>The plan is a wallet created inside the WhatsApp flow, and a stablecoin pegged to the rand so the value doesn't swing. In this demo, members use a test wallet on Avalanche Fuji. In-chat wallets are the next step.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does an AI write the smart contract? What if it gets the rules wrong?<span class="faq-btn" aria-hidden="true"></span></summary>
+            <p>No. The bot only fills in a fixed, tested template. It never writes new code, and members approve the plain-language terms before anything is deployed.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens when a member stops paying?<span class="faq-btn" aria-hidden="true"></span></summary>
+            <p>The contract can't force a payment, but it shows everyone who has and hasn't paid this round, and the payout can't happen until everyone has.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do members get rand in and out?<span class="faq-btn" aria-hidden="true"></span></summary>
+            <p>This is the honest gap today: the demo uses test AVAX. Getting rand in and out needs an exchange partner, which comes after the pilot.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can the treasurer, or anyone else, take the money?<span class="faq-btn" aria-hidden="true"></span></summary>
+            <p>No. Anyone can trigger a payout, but the contract only sends the pot to the member whose turn it is, and only once every member has paid that round.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Close -->
+    <section class="close-band" data-dark>
+      <div class="hero-gradient" aria-hidden="true"></div>
+      <div class="container center close-inner">
+        <p class="hero-lead">Next December, Nomsa's payout won't depend on anyone remembering, or anyone being honest.</p>
+        <h2 class="h-100">It'll just arrive.</h2>
+        <p class="close-tagline">The community decides the rules. The members approve them. The smart contract enforces them.</p>
+        <a class="qr-cta" href="signin.html" data-signup-link>
+          <span class="qr-real" data-qr aria-hidden="true"></span>
+          <span>Scan to<br>sign up</span>
+        </a>
+        <p class="qr-fallback-text" data-qr-text></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating card -->
+  <a class="float-card" id="download" href="signin.html" data-signup-link aria-label="Sign up your stokvel">
+    <span class="qr-real qr-real-sm" data-qr aria-hidden="true"></span>
+    <span>Sign<br>up</span>
+  </a>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="logo logo-dark" href="#top" aria-label="Stokvel Vault home">
+          <span class="logo-mark" aria-hidden="true">SV</span>
+          <span class="logo-word">stokvel<span>vault</span></span>
+        </a>
+        <p class="footer-blurb">A hackathon project on Avalanche Fuji (testnet). No real money moves.</p>
+      </div>
+      <h3 class="sources-title">Sources</h3>
+      <div class="sources-wrap">
+        <table class="sources">
+          <thead><tr><th scope="col">Claim</th><th scope="col">Figure</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Stokvel members</td><td>11M+</td><td><a href="https://www.ewn.co.za/more-than-11-million-south-africans-are-members-of-stokvels-nasasa" rel="noopener">NASASA via EWN, Aug 2025</a></td><td>NASASA estimate</td></tr>
+            <tr><td>Saved per year</td><td>~R50bn</td><td><a href="https://dailynews.co.za/news/south-africa/2025-07-27-stokvels-hold-billions-but-are-they-missing-the-bigger-financial-opportunity--national-savings-month" rel="noopener">NASASA via Daily News, Jul 2025</a></td><td>NASASA estimate</td></tr>
+            <tr><td>Number of stokvels</td><td>810,000</td><td><a href="https://en.wikipedia.org/wiki/Stokvel" rel="noopener">NASASA 2022 database, via Wikipedia</a></td><td>2022 figure</td></tr>
+            <tr><td>Treasurer case</td><td>11 months, ~R90,000</td><td><a href="https://www.timeslive.co.za/news/south-africa/2018-12-19-stokvel-treasurer-charged-with-stealing-r90000-from-members/" rel="noopener">TimesLive, 19 Dec 2018</a></td><td>News report</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footer-copy">Nomsa is an illustrative member, not a real person. © 2026 Stokvel Vault.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+  <script src="landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stokvel Vault</title>
+  <link rel="stylesheet" href="stokvel.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Icon rail -->
+    <nav class="rail" aria-label="Main">
+      <button class="rail__btn" aria-current="true" aria-label="Chats">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z" opacity=".9"/></svg>
+      </button>
+      <button class="rail__btn" aria-label="Vault">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/></svg>
+      </button>
+      <button class="rail__btn" id="themeToggle" aria-label="Toggle dark mode" style="margin-top:auto">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <div class="avatar avatar--sm rail__me" aria-label="You">Y</div>
+    </nav>
+
+    <!-- Chat list -->
+    <aside class="list" aria-label="Chats">
+      <div class="list__head">
+        <h1 class="list__title">Chats</h1>
+        <div class="head-actions">
+          <button class="icon-btn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+          <button class="fab" aria-label="New stokvel">+</button>
+        </div>
+      </div>
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Search or start a new chat">
+      </label>
+      <div class="chips">
+        <button class="chip" aria-pressed="true">All</button>
+        <button class="chip" aria-pressed="false">Unread<span class="chip__count">3</span></button>
+        <button class="chip" aria-pressed="false">Stokvels<span class="chip__count">2</span></button>
+        <button class="chip chip--icon" aria-label="More filters"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9h12l-6 7z"/></svg></button>
+      </div>
+      <ul class="list__items">
+        <li class="row" aria-current="true" data-chat="group" tabindex="0">
+          <div class="avatar">MF</div>
+          <div style="min-width:0">
+            <p class="row__name">Mokoena Family Stokvel</p>
+            <p class="row__preview" id="listPreview">Stokvel Vault: Contract proposed</p>
+          </div>
+          <div class="row__meta row__meta--unread"><span>11:19</span><span class="badge">3</span></div>
+        </li>
+        <li class="row">
+          <div class="avatar">GS</div>
+          <div style="min-width:0">
+            <p class="row__name">Grocery Stokvel Soweto</p>
+            <p class="row__preview">Stokvel Vault: Payout sent to Lerato ✓</p>
+          </div>
+          <div class="row__meta"><span>Yesterday</span></div>
+        </li>
+        <li class="row" data-chat="dm" tabindex="0">
+          <div class="avatar">SV</div>
+          <div style="min-width:0">
+            <p class="row__name">Stokvel Vault <span class="bot-tag">bot</span></p>
+            <p class="row__preview" id="dmPreview">Tap to open your private chat</p>
+          </div>
+          <div class="row__meta"><span>Mon</span></div>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Conversation -->
+    <main class="convo">
+      <header class="convo__head">
+        <div class="avatar avatar--md" id="headAvatar">MF</div>
+        <div style="min-width:0;flex:1">
+          <h2 class="convo__title" id="headTitle">Mokoena Family Stokvel</h2>
+          <p class="convo__sub" id="headSub">Created by Stokvel Vault · Thandi, Sipho, Lerato, Bongani, Naledi, You</p>
+        </div>
+        <div class="head-actions">
+          <span class="cap" id="memberCap">6/8 members</span>
+          <button class="icon-btn" aria-label="Search in chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+          <button class="icon-btn" aria-label="Chat menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+        </div>
+      </header>
+      <div class="pinned" id="pinned">📌 <strong>Stokvel Vault:</strong> Commands are typed — <span class="cmd">agree</span> <span class="cmd">pay 200</span> <span class="cmd">balance</span> <span class="cmd">members</span> <span class="cmd">help</span></div>
+
+      <section class="messages" id="messages" data-chat="group" aria-live="polite"></section>
+      <section class="messages" id="dmMessages" data-chat="dm" aria-live="polite" hidden></section>
+      <button class="scroll-down" id="scrollDown" aria-label="Scroll to latest message">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <button type="button" class="icon-btn" aria-label="Attach">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="Emoji">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/></svg>
+        </button>
+        <input id="input" placeholder="Type a message (try: agree, pay 200, balance)" aria-label="Message">
+        <button type="submit" class="icon-btn icon-btn--send" aria-label="Send">
+          <svg class="i-send" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg>
+          <svg class="i-mic" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </form>
+    </main>
+  </div>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <form method="dialog">
+      <div class="sheet__head">
+        <button class="icon-btn" value="cancel" aria-label="Close">✕</button>
+        <h3 class="sheet__title" id="sheetTitle"></h3>
+        <span style="width:40px"></span>
+      </div>
+      <div id="sheetBody"></div>
+      <div class="sheet__foot">
+        <button class="sheet__send" id="sheetSend" value="send" disabled aria-label="Send selection">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg>
+        </button>
+      </div>
+    </form>
+  </dialog>
+  <script src="bot.js"></script>
+</body>
+</html>

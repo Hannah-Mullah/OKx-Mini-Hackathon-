@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the Stokvel</title>
+  <link rel="stylesheet" href="stokvel.css">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; background: var(--bg-chat); }
+    .panel { background: var(--bg-panel); border-radius: 16px; box-shadow: var(--shadow-card); padding: 32px; text-align: center; max-width: 520px; width: calc(100% - 32px); }
+    h1 { margin: 0 0 4px; font-size: 28px; }
+    .sub { color: var(--text-secondary); margin: 0 0 20px; }
+    #qr { display: inline-block; padding: 12px; background: #fff; border-radius: 12px; }
+    .url { font-family: Consolas, monospace; font-size: 13px; color: var(--text-secondary); margin: 12px 0 20px; word-break: break-all; }
+    .members { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 32px; }
+    .pill { background: var(--accent-soft); color: var(--accent-strong); border-radius: 999px; padding: 4px 12px; font-weight: 500; }
+    .actions { margin-top: 20px; display: flex; gap: 8px; justify-content: center; }
+    .btn { border: 1px solid var(--border); background: var(--bg-panel); border-radius: 999px; padding: 8px 16px; text-decoration: none; color: var(--text-primary); }
+    .btn--primary { background: var(--accent); border-color: transparent; color: var(--text-on-accent); }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>Mokoena Family Stokvel</h1>
+    <p class="sub">Scan to join the group chat · <span id="count">0</span>/8 members</p>
+    <div id="qr" role="img" aria-label="QR code to join"></div>
+    <p class="url" id="url"></p>
+    <div class="members" id="members"></div>
+    <div class="actions">
+      <a class="btn btn--primary" href="join.html">Join on this device</a>
+      <button class="btn" id="reset">Reset demo</button>
+    </div>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    fetch("/api/info").then((r) => r.json()).then(({ joinUrl }) => {
+      document.getElementById("url").textContent = joinUrl;
+      new QRCode(document.getElementById("qr"), { text: joinUrl, width: 260, height: 260 });
+    });
+    new EventSource("/events").onmessage = (e) => {
+      const s = JSON.parse(e.data);
+      document.getElementById("count").textContent = s.members.length;
+      document.getElementById("members").replaceChildren(...s.members.map((m) => {
+        const p = document.createElement("span"); p.className = "pill"; p.textContent = m.name; return p;
+      }));
+    };
+    document.getElementById("reset").onclick = async () => {
+      if (!confirm("Clear all members and messages?")) return;
+      await fetch("/api/reset", { method: "POST" });
+      try { localStorage.removeItem("stokvelMember"); } catch {}
+    };
+  </script>
+</body>
+</html>

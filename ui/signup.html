@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up — Stokvel Vault</title>
+  <meta name="description" content="Set up a Stokvel Vault for your group: rules everyone can see, money no one person holds.">
+  <link rel="stylesheet" href="landing.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="signup-page">
+  <a class="skip-link" href="#signup-form">Skip to the form</a>
+
+  <header class="site-header">
+    <a class="logo" href="landing.html" aria-label="Stokvel Vault home">
+      <span class="logo-mark" aria-hidden="true">SV</span>
+      <span class="logo-word">stokvel<span>vault</span></span>
+    </a>
+    <a class="header-link" href="landing.html">← Back</a>
+  </header>
+
+  <main class="signup" data-dark>
+    <div class="hero-gradient" aria-hidden="true"></div>
+    <div class="signup-inner">
+      <section class="signup-copy">
+        <p class="hero-lead">Start your</p>
+        <h1 class="signup-title">Stokvel Vault</h1>
+        <ul class="signup-points">
+          <li><span aria-hidden="true">✓</span>Agree the rules in your own WhatsApp group</li>
+          <li><span aria-hidden="true">✓</span>Every member approves the terms before anything goes live</li>
+          <li><span aria-hidden="true">✓</span>No treasurer holds the money. The contract does</li>
+          <li><span aria-hidden="true">✓</span>Every payment is on the public record</li>
+        </ul>
+      </section>
+
+      <section class="signup-card" aria-labelledby="form-title">
+        <form id="signup-form" novalidate>
+          <h2 class="form-title" id="form-title">Sign up your stokvel</h2>
+          <p class="form-note">Hackathon demo: nothing you type here is sent or saved.</p>
+
+          <fieldset class="field">
+            <legend class="label">I want to</legend>
+            <div class="segmented">
+              <label><input type="radio" name="mode" value="start" checked><span>Start a new stokvel</span></label>
+              <label><input type="radio" name="mode" value="join"><span>Join one</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="label" for="name">Your name</label>
+            <input class="input" id="name" name="name" autocomplete="given-name" required placeholder="e.g. Nomsa">
+            <p class="error" id="name-error" hidden>Please enter your name.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="phone">WhatsApp number</label>
+            <div class="input-group">
+              <span class="input-prefix" aria-hidden="true">+27</span>
+              <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required
+                     placeholder="82 123 4567" aria-describedby="phone-hint">
+            </div>
+            <p class="hint" id="phone-hint">The bot adds this number to your group.</p>
+            <p class="error" id="phone-error" hidden>Enter a 9-digit South African mobile number, e.g. 82 123 4567.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="group">Stokvel name</label>
+            <input class="input" id="group" name="group" required placeholder="e.g. Mokoena Family Stokvel">
+            <p class="error" id="group-error" hidden>Please enter your stokvel's name.</p>
+          </div>
+
+          <div class="field-row" data-start-only>
+            <div class="field">
+              <label class="label" for="members">Members</label>
+              <select class="input" id="members" name="members">
+                <option>2</option><option>3</option><option>4</option><option>5</option>
+                <option selected>6</option><option>7</option><option>8</option>
+              </select>
+              <p class="hint">Up to 8 per vault.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="amount">Monthly amount</label>
+              <div class="input-group">
+                <span class="input-prefix" aria-hidden="true">R</span>
+                <input class="input" id="amount" name="amount" type="number" inputmode="numeric" min="50" step="50" value="200" required>
+              </div>
+              <p class="error" id="amount-error" hidden>Enter at least R50.</p>
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="consent" name="consent" required>
+            <span>I understand the group's rules become a smart contract that no single member can change.</span>
+          </label>
+          <p class="error" id="consent-error" hidden>Please tick this to continue.</p>
+
+          <button class="btn-submit" type="submit">Create my vault</button>
+        </form>
+
+        <div class="success" id="success" hidden tabindex="-1">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <h2 class="form-title" id="success-title">You're in, <span data-name></span>!</h2>
+          <p class="success-text">Next, the Stokvel Vault bot will message <b data-group></b> on WhatsApp so everyone can agree the rules together.</p>
+          <ol class="success-steps">
+            <li>Agree the terms in the group chat</li>
+            <li>Every member approves</li>
+            <li>The contract goes live on Avalanche</li>
+          </ol>
+          <a class="btn-submit" href="index.html">See it in the demo chat →</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="signup.js" defer></script>
+</body>
+</html>
