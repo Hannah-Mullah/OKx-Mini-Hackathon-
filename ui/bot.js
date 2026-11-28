@@ -1,4 +1,4 @@
-// Stokvel Vault — chat mock-up with a client-side bot.
+// Ayuuto — chat mock-up with a client-side bot.
 // DEMO MODE: all state lives in `pool` below. To go live, replace the
 // bodies of the `chain` functions with ethers.js calls to the Fuji contract.
 // Mirrors WhatsApp Groups API limits: max 8 members, no interactive
@@ -127,7 +127,7 @@ function message({ from, colour, phone, out = false, bot = false, parts = [], ti
   scroll();
   return b;
 }
-const botSay = (...parts) => message({ from: "Stokvel Vault", colour: "c3", bot: true, parts });
+const botSay = (...parts) => message({ from: "Ayuuto", colour: "c3", bot: true, parts });
 
 // Text with @mentions: rich("Thanks ", ["@Thandi"], "!") — arrays become mention links.
 function rich(...segments) {
@@ -237,7 +237,7 @@ async function signAccept(link) {
   line.replaceChildren(el("span", "status status--ok", "Signed on-chain ✓"));
   link.style.pointerEvents = "none";
   botSay(txReceipt("accept() signed", "—", hash));
-  updatePreview("Stokvel Vault: You signed the contract");
+  updatePreview("Ayuuto: You signed the contract");
 }
 
 // ---- command parser ----
@@ -274,7 +274,7 @@ async function handle(text) {
     pending.closest(".msg").remove();
     me().paid += amt;
     botSay(txReceipt("Contribution received", `R${amt}`, hash));
-    updatePreview(`Stokvel Vault: You paid R${amt}`);
+    updatePreview(`Ayuuto: You paid R${amt}`);
     return;
   }
   if (cmd === "balance") return botSay(progressCard());
@@ -295,7 +295,7 @@ async function handle(text) {
 function seed() {
   const d = new Date();
   day(`${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`);
-  system("Stokvel Vault created group “Mokoena Family Stokvel”");
+  system("Ayuuto created group “Mokoena Family Stokvel”");
   system("Thandi, Sipho, Lerato, Bongani, Naledi and You joined using this group's invite link");
   message({ from: "~ Thandi", colour: "c1", phone: "+27 •• ••• ••14", time: "10:31", edited: true,
     reactions: { emoji: "👍🔥", count: 2 },
@@ -317,7 +317,7 @@ function seed() {
   );
   message({ from: "~ Lerato", colour: "c3", phone: "+27 •• ••• ••31", time: "10:36", parts: ["agree"],
     reactions: { emoji: "🙏", count: 1 } });
-  updatePreview("Stokvel Vault: Contract proposed");
+  updatePreview("Ayuuto: Contract proposed");
 }
 
 // ======================================================================
@@ -333,7 +333,7 @@ function limit(text, max, what) {
 
 // Shared shell: header / body / footer, then the action area.
 function interactiveBubble({ header, body, footer }, buildActions) {
-  const b = message({ from: "Stokvel Vault", colour: "c3", bot: true, parts: [] });
+  const b = message({ from: "Ayuuto", colour: "c3", bot: true, parts: [] });
   b.classList.add("bubble--ia");
   const time = b.querySelector(".bubble__time");
   if (header) b.insertBefore(el("div", "ia__header", limit(header, 60, "Header")), time);
@@ -350,7 +350,7 @@ function interactiveBubble({ header, body, footer }, buildActions) {
 function replyTo(bubble, title) {
   const q = el("div", "quote quote--ia");
   const quoted = bubble.querySelector(".ia__header") || bubble.querySelector(".ia__body");
-  q.append(el("div", "quote__name c3", "Stokvel Vault"), el("div", null, quoted ? quoted.textContent : ""));
+  q.append(el("div", "quote__name c3", "Ayuuto"), el("div", null, quoted ? quoted.textContent : ""));
   message({ out: true, parts: [q, title] });
 }
 
@@ -430,7 +430,7 @@ function dmMenu() {
   return replyButtons(
     { header: "Mokoena Family Stokvel",
       body: `R${pool.monthly} a month · ${pool.members.length} members · pot so far R${total()}. What would you like to do?`,
-      footer: "Stokvel Vault · Avalanche Fuji" },
+      footer: "Ayuuto · Avalanche Fuji" },
     [{ id: "pay", title: `Pay R${pool.monthly}` }, { id: "balance", title: "My balance" }, { id: "more", title: "More options" }]
   );
 }
@@ -468,7 +468,7 @@ function dmSignPrompt() {
         me().agreed = true;
         btn.textContent = "✓ Signed";
         botSay(txReceipt("accept() signed", "—", hash));
-        updatePreview("Stokvel Vault: You signed the contract");
+        updatePreview("Ayuuto: You signed the contract");
         dmMenu();
       } catch (err) {
         $messages = target;
@@ -501,7 +501,7 @@ async function dmHandle(id) {
       pending.closest(".msg").remove();
       me().paid += pool.monthly;
       botSay(txReceipt("Contribution received", `R${pool.monthly}`, hash));
-      updatePreview(`Stokvel Vault: You paid R${pool.monthly}`);
+      updatePreview(`Ayuuto: You paid R${pool.monthly}`);
     } catch (err) {
       into("dm");
       pending.closest(".msg").remove();
@@ -524,8 +524,8 @@ function seedDm() {
 
 // --- switching chats ---
 const HEADS = {
-  group: { avatar: "MF", title: "Mokoena Family Stokvel", sub: "Created by Stokvel Vault · Thandi, Sipho, Lerato, Bongani, Naledi, You", cap: "6/8 members", pinned: true },
-  dm: { avatar: "SV", title: "Stokvel Vault", sub: "Business account · automated assistant", cap: "", pinned: false },
+  group: { avatar: "MF", title: "Mokoena Family Stokvel", sub: "Created by Ayuuto · Thandi, Sipho, Lerato, Bongani, Naledi, You", cap: "6/8 members", pinned: true },
+  dm: { avatar: "AY", title: "Ayuuto", sub: "Business account · automated assistant", cap: "", pinned: false },
 };
 let active = "group";
 function openChat(chat) {

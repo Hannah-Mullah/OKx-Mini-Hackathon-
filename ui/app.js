@@ -58,8 +58,8 @@ function renderMessage(m, prevSender) {
   const sender = isBot ? "bot" : out ? "me" : m.from;
   const { row, b } = bubbleRow({
     out, first: sender !== prevSender, botTag: isBot,
-    name: isBot ? "Stokvel Vault" : m.name, colour: isBot ? "c3" : colourFor(m.from),
-    avatar: isBot ? "SV" : initials(m.name || "?"),
+    name: isBot ? "Ayuuto" : m.name, colour: isBot ? "c3" : colourFor(m.from),
+    avatar: isBot ? "AY" : initials(m.name || "?"),
   });
 
   if (m.type === "buttons" || m.type === "list") {
@@ -128,11 +128,11 @@ function render() {
   if (active === "group") {
     $("headAvatar").textContent = "MF";
     $("headTitle").textContent = "Mokoena Family Stokvel";
-    $("headSub").textContent = "Created by Stokvel Vault · " + (S.members.map((m) => (m.id === me ? "You" : m.name)).join(", ") || "no members yet");
+    $("headSub").textContent = "Created by Ayuuto · " + (S.members.map((m) => (m.id === me ? "You" : m.name)).join(", ") || "no members yet");
     $("memberCap").textContent = `${S.members.length}/${S.maxMembers} members`;
   } else {
-    $("headAvatar").textContent = "SV";
-    $("headTitle").textContent = "Stokvel Vault";
+    $("headAvatar").textContent = "AY";
+    $("headTitle").textContent = "Ayuuto";
     $("headSub").textContent = "Business account · automated assistant";
     $("memberCap").textContent = "";
   }
@@ -150,7 +150,7 @@ function render() {
     document.querySelector(`[data-meta="${chat}"]`).classList.toggle("row__meta--unread", unread > 0);
     const last = [...msgs].reverse().find((m) => m.text);
     if (last) document.querySelector(`[data-preview="${chat}"]`).textContent =
-      (last.from === "bot" ? "Stokvel Vault: " : last.name ? `${last.name}: ` : "") + (last.header || last.text).split("\n")[0];
+      (last.from === "bot" ? "Ayuuto: " : last.name ? `${last.name}: ` : "") + (last.header || last.text).split("\n")[0];
   }
   document.querySelectorAll(".row[data-chat]").forEach((r) => r.setAttribute("aria-current", String(r.dataset.chat === active)));
 }

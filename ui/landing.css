@@ -338,7 +338,7 @@ svg { display: block; }
 }
 @keyframes sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 
-/* novaCard: brushed metal + sheen */
+/* ayuutoCard: brushed metal + sheen */
 .credit-card { overflow: hidden; }
 .credit-card::after {
   content: ""; position: absolute; inset: 0;
@@ -348,7 +348,7 @@ svg { display: block; }
   background-size: 250% 100%, auto; animation: sheen 5s ease-in-out infinite;
 }
 
-/* novaSave: speckled tiles and contact shadows */
+/* ayuutoSave: speckled tiles and contact shadows */
 .shield, .rate { background-blend-mode: soft-light; }
 .shield { background-image: radial-gradient(circle at 25% 30%, rgba(255,255,255,.5) 0 1.4px, transparent 2px), linear-gradient(160deg, #9a94ff, #4d43fe); background-size: 23px 27px, 100% 100%; }
 .rate { background-image: radial-gradient(circle at 25% 30%, rgba(255,255,255,.6) 0 1.4px, transparent 2px), linear-gradient(160deg, #b8f5b0, #5fd65a); background-size: 19px 23px, 100% 100%; }
@@ -479,7 +479,7 @@ svg { display: block; }
 }
 
 /* =====================================================================
-   Stokvel Vault landing — page-specific sections
+   Ayuuto landing — page-specific sections
    ===================================================================== */
 .logo-mark { font-size: 14px; letter-spacing: -0.02em; }
 .hero-title { font-size: clamp(64px, 10vw, var(--fs-130)); }

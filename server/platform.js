@@ -1,4 +1,4 @@
-// Stokvel Vault platform server: sign in -> wallet -> dashboard -> invite ->
+// Ayuuto platform server: sign in -> wallet -> dashboard -> invite ->
 // group chat -> contract -> everyone agrees -> deploy -> money moves.
 // Run with: node server/platform.js
 //
@@ -57,16 +57,16 @@ function lanIp() {
 
 // Only a key written into this project's .env is used. A key inherited from the
 // shell or from another app's environment is deliberately ignored.
-function keyFromEnvFile() {
+function keyFromEnvFile(name = "ANTHROPIC_API_KEY") {
   try {
     const file = fs.readFileSync(path.join(__dirname, "..", ".env"));
-    return require("dotenv").parse(file).ANTHROPIC_API_KEY?.trim() || null;
+    return require("dotenv").parse(file)[name]?.trim() || null;
   } catch {
     return null;
   }
 }
 
-function createPlatform({ delay = 1100, chainMode = defaultChainMode, sendEmail = sendContractEmail, apiKey = keyFromEnvFile() } = {}) {
+function createPlatform({ delay = 1100, chainMode = defaultChainMode, sendEmail = sendContractEmail, apiKey = keyFromEnvFile(), geminiKey = keyFromEnvFile("GEMINI_API_KEY") } = {}) {
   const users = new Map();     // id -> user
   const byPhone = new Map();   // phone -> id
   const sessions = new Map();  // token -> user id
@@ -91,7 +91,7 @@ function createPlatform({ delay = 1100, chainMode = defaultChainMode, sendEmail 
     const v = s.version;
     return {
       id: s.id, name: s.name, amountZar: s.amountZar, phase: s.phase, typing: s.typing > 0,
-      ai: apiKey ? "claude" : "parser",
+      ai: apiKey ? "claude" : geminiKey ? "gemini" : "parser",
       members: s.members.map((id) => {
         const u = users.get(id);
         return { id, name: u.name, address: u.wallet.address, balance: s.balances[id] ?? "0.0", agreed: s.agreed.has(id), isMe: id === userId };
@@ -117,7 +117,7 @@ function createPlatform({ delay = 1100, chainMode = defaultChainMode, sendEmail 
     s.queue = s.queue.then(async () => {
       await pause();
       s.typing -= 1;
-      post(s, { from: "bot", name: "Stokvel Vault", text, ...extra });
+      post(s, { from: "bot", name: "Ayuuto", text, ...extra });
     });
     track(s.queue);
   }
@@ -214,7 +214,7 @@ function createPlatform({ delay = 1100, chainMode = defaultChainMode, sendEmail 
       const said = s.messages.filter((m) => m.from !== "bot" && m.from !== "system").slice(-60).map((m) => `${m.name}: ${m.text}`).join("\n");
       const text = String(pasted || "").trim().slice(0, 20000) || said;
       botSay(s, pasted ? "Reading the contract you shared…" : "Reading your chat to draft the contract…");
-      const terms = await extractTerms({ text, memberNames: names, defaultAmount: s.amountZar, apiKey });
+      const terms = await extractTerms({ text, memberNames: names, defaultAmount: s.amountZar, apiKey, geminiKey });
       // Match names back to members; two people with the same name keep join order.
       const left = [...s.members];
       const order = terms.orderNames.map((n) => left.splice(left.findIndex((id) => users.get(id).name === n), 1)[0]);
@@ -409,9 +409,9 @@ module.exports = { createPlatform };
 if (require.main === module) {
   const PORT = Number(process.env.PLATFORM_PORT || 3200);
   createPlatform().server.listen(PORT, "0.0.0.0", () => {
-    console.log(`\nStokvel Vault platform running.`);
+    console.log(`\nAyuuto platform running.`);
     console.log(`  Laptop:  http://localhost:${PORT}/`);
     console.log(`  Phones:  http://${lanIp()}:${PORT}/`);
-    console.log(`  AI:      ${keyFromEnvFile() ? "Claude" : "text reader (no ANTHROPIC_API_KEY in .env)"}\n`);
+    console.log(`  AI:      ${keyFromEnvFile() ? "Claude" : keyFromEnvFile("GEMINI_API_KEY") ? "Gemini" : "text reader (no ANTHROPIC_API_KEY or GEMINI_API_KEY in .env)"}\n`);
   });
 }

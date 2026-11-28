@@ -40,7 +40,7 @@
   function renderContract() {
     const v = S.version;
     const view = $('contract-view');
-    $('ai-note').textContent = S.ai === 'claude' ? 'Claude reads the text and fills the contract template.' : 'No AI key is set, so a simple text reader fills the contract template.';
+    $('ai-note').textContent = S.ai === 'claude' ? 'Claude reads the text and fills the contract template.' : S.ai === 'gemini' ? 'Gemini reads the text and fills the contract template.' : 'No AI key is set, so a simple text reader fills the contract template.';
     $('paste-box').hidden = S.phase === 'deploying' || S.phase === 'live';
     if (!v) {
       view.replaceChildren(el('p', 'empty', S.members.length < 2 ? 'Invite at least one more member, then draft the contract.' : 'No contract yet. Chat about the rules, then draft it.'));
@@ -50,7 +50,7 @@
     view.dataset.version = String(v.n);
 
     const card = el('article', 'doc');
-    card.append(el('p', 'doc-kicker', `Version ${v.n} · drafted by ${v.proposedBy} · read by ${v.source === 'claude' ? 'Claude' : 'text reader'}`));
+    card.append(el('p', 'doc-kicker', `Version ${v.n} · drafted by ${v.proposedBy} · read by ${({ claude: 'Claude', gemini: 'Gemini' })[v.source] || 'text reader'}`));
     card.append(el('p', 'doc-amount', `R${v.amountZar} / month`));
     card.append(el('h3', null, 'Payout order'));
     const order = el('ol');
@@ -59,7 +59,7 @@
     const rules = el('ul');
     v.rules.forEach((r) => rules.append(el('li', null, r)));
     card.append(rules);
-    card.append(el('p', 'hint', 'On-chain, the contract enforces the members, one equal payment each, and the payout order. The other rules are the group\'s agreement. The demo pays a small test amount of AVAX in place of rand.'));
+    card.append(el('p', 'hint', 'On-chain, the contract enforces the members, one equal payment each, and the payout order. The other rules are the group\'s agreement. Payments use a small amount of test AVAX on Avalanche Fuji.'));
     if (v.note) card.append(el('p', 'hint', v.note));
 
     const status = el('ul', 'agreements');

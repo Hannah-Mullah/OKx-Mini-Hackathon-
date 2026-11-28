@@ -1,5 +1,5 @@
 /* =====================================================================
-   Stokvel Vault — shared stylesheet
+   Ayuuto — shared stylesheet
    Chat-app look reverse-engineered from a desktop messenger screenshot.
    Layers: 1) primitives  2) semantic  3) component  4) components
    Rule: components only use layer-2/3 variables, never raw hex.

@@ -1,4 +1,4 @@
-// Stokvel Vault live demo server.
+// Ayuuto live demo server.
 // Run with: npm run demo   (then open the printed URLs on the laptop and phone)
 //
 // Holds the shared state both devices see: members, the group chat, each
@@ -88,10 +88,10 @@ function join({ name, email }) {
   if (state.phase !== "chatting") throw new Error("This stokvel is already being set up");
   const m = { id: randomUUID(), name, email, wallet: makeWallet(), joinedAt: Date.now() };
   state.members.push(m);
-  if (state.members.length === 1) postGroup({ type: "system", text: "Stokvel Vault created this group" });
+  if (state.members.length === 1) postGroup({ type: "system", text: "Ayuuto created this group" });
   postGroup({ type: "system", text: `${name} joined using this group's invite link` });
   postDm(m.id, { type: "system", text: "Messages to this business are handled by an automated assistant." });
-  postDm(m.id, bot(`Hi ${name}! I'm the Stokvel Vault bot. When someone in your group types "propose", I'll send you the contract here and by email.`));
+  postDm(m.id, bot(`Hi ${name}! I'm the Ayuuto bot. When someone in your group types "propose", I'll send you the contract here and by email.`));
   return m;
 }
 
@@ -269,7 +269,7 @@ function lanIp() {
 }
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`\nStokvel Vault demo running.`);
+  console.log(`\nAyuuto demo running.`);
   console.log(`  Projector (QR code):  http://localhost:${PORT}/`);
   console.log(`  Phones join at:       http://${lanIp()}:${PORT}/join.html`);
   console.log(`  Wrong IP? Set DEMO_HOST=<laptop IP> in .env and restart.\n`);

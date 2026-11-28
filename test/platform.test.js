@@ -21,6 +21,17 @@ describe("Contract terms", function () {
     expect(t.rules).to.have.length(2);
   });
 
+  it("reads group chat: skips fine amounts, finds 'X first, then Y', drops the speaker name", function () {
+    const chat = [
+      "Sipho: Hi all! R500 each a month works for me.",
+      "Sipho: Payout order: Sipho first, then Thandi. Late payment fine R50.",
+    ].join("\n");
+    const t = parseTerms(chat, ["Thandi", "Sipho"]);
+    expect(t.amountZar).to.equal(500);
+    expect(t.orderNames).to.deep.equal(["Sipho", "Thandi"]);
+    expect(t.rules).to.deep.equal(["Late payment fine R50."]);
+  });
+
   it("uses Claude when a key is set, and keeps every member in the order", async function () {
     let sent;
     const fetchImpl = async (url, init) => {
@@ -32,6 +43,43 @@ describe("Contract terms", function () {
     expect(sent.model).to.equal("claude-opus-5-5");
     expect(t.source).to.equal("claude");
     expect(t.amountZar).to.equal(250);
+    expect(t.orderNames).to.deep.equal(["Sipho", "Nomsa"]);
+  });
+
+  it("can call Claude on Google Cloud (Vertex AI) with a Google token instead of an API key", async function () {
+    let url, init;
+    const fetchImpl = async (u, i) => {
+      url = u; init = i;
+      const out = { amountZar: 400, payoutOrder: ["Sipho"], rules: ["Pay by the 1st"] };
+      return { ok: true, json: async () => ({ stop_reason: "end_turn", content: [{ type: "text", text: "```json\n" + JSON.stringify(out) + "\n```" }] }) };
+    };
+    const vertex = async () => ({ project: "demo-proj", region: "global", token: "google-token" });
+    const t = await extractTerms({ text: "R400", memberNames: ["Nomsa", "Sipho"], defaultAmount: 200, vertex, fetchImpl });
+    expect(url).to.equal("https://aiplatform.googleapis.com/v1/projects/demo-proj/locations/global/publishers/anthropic/models/claude-opus-5-5:rawPredict");
+    expect(init.headers.authorization).to.equal("Bearer google-token");
+    expect(init.headers).to.not.have.property("x-api-key");
+    const body = JSON.parse(init.body);
+    expect(body.anthropic_version).to.equal("vertex-2023-10-16");
+    expect(body).to.not.have.property("model");
+    expect(t.source).to.equal("claude");
+    expect(t.amountZar).to.equal(400);
+    expect(t.orderNames).to.deep.equal(["Sipho", "Nomsa"]);
+  });
+
+  it("can use Gemini (cheapest Flash-Lite) with a Gemini API key", async function () {
+    let url, init;
+    const fetchImpl = async (u, i) => {
+      url = u; init = i;
+      const out = { amountZar: 350, payoutOrder: ["Sipho"], rules: ["Pay by the 1st"] };
+      return { ok: true, json: async () => ({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: JSON.stringify(out) }] } }] }) };
+    };
+    const t = await extractTerms({ text: "R350", memberNames: ["Nomsa", "Sipho"], defaultAmount: 200, geminiKey: "g-key", fetchImpl });
+    expect(url).to.equal("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent");
+    expect(init.headers["x-goog-api-key"]).to.equal("g-key");
+    const body = JSON.parse(init.body);
+    expect(body.generationConfig.responseMimeType).to.equal("application/json");
+    expect(t.source).to.equal("gemini");
+    expect(t.amountZar).to.equal(350);
     expect(t.orderNames).to.deep.equal(["Sipho", "Nomsa"]);
   });
 
@@ -47,7 +95,7 @@ describe("Platform flow", function () {
   let platform, base;
 
   beforeEach(async function () {
-    platform = createPlatform({ delay: 0, chainMode: async () => ({ mode: "simulated" }), sendEmail: async () => {}, apiKey: null });
+    platform = createPlatform({ delay: 0, chainMode: async () => ({ mode: "simulated" }), sendEmail: async () => {}, apiKey: null, geminiKey: null });
     await new Promise((ok) => platform.server.listen(0, "127.0.0.1", ok));
     base = `http://127.0.0.1:${platform.server.address().port}`;
   });

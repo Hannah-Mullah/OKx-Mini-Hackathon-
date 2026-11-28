@@ -27,7 +27,7 @@ async function sendContractEmail(member, version, summary, changes) {
     version.n > 1 ? `${version.changedBy} changed the contract:\n${changes.join("\n")}\n` : `${version.changedBy} proposed a stokvel contract.\n`,
     summary,
     "",
-    "Reply to the Stokvel Vault bot to Agree or Request a change.",
+    "Reply to the Ayuuto bot to Agree or Request a change.",
     "Nothing is created and no money moves until every member agrees to the same version.",
   ].join("\n");
   const html = `<div style="font-family:Segoe UI,Arial,sans-serif;max-width:520px">
@@ -35,12 +35,12 @@ async function sendContractEmail(member, version, summary, changes) {
     <p>Hi ${esc(member.name)},</p>
     ${version.n > 1 ? `<p><b>${esc(version.changedBy)}</b> changed the contract:</p><ul>${changes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : `<p><b>${esc(version.changedBy)}</b> proposed a stokvel contract.</p>`}
     <pre style="background:#f0f2f5;padding:12px;border-radius:8px;white-space:pre-wrap;font-family:inherit">${esc(summary)}</pre>
-    <p>Reply to the Stokvel Vault bot to <b>Agree</b> or <b>Request a change</b>. Nothing is created and no money moves until every member agrees to the same version.</p>
+    <p>Reply to the Ayuuto bot to <b>Agree</b> or <b>Request a change</b>. Nothing is created and no money moves until every member agrees to the same version.</p>
   </div>`;
 
   const t = getTransport();
   if (!t) return console.log(`[email not configured] To ${member.email}: ${subject}`);
-  await t.sendMail({ from: `"Stokvel Vault" <${process.env.GMAIL_USER}>`, to: member.email, subject, text, html });
+  await t.sendMail({ from: `"Ayuuto" <${process.env.GMAIL_USER}>`, to: member.email, subject, text, html });
   console.log(`Email sent to ${member.email}: ${subject}`);
 }
 

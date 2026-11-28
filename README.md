@@ -1,8 +1,47 @@
 # Team name: [write your team name here]
 
-**Track:** Stokvel Vault
+**Track:** Ayuuto
 
 **Team members:** [full names]
+
+## The pitch
+
+### 1. The problem
+*[EXAMPLE STORY, replace with a real one]* Every month, Nomsa hands R500 to her stokvel's treasurer. She trusts her, because everyone does. That's how stokvels work.
+
+It isn't always safe. In 2018, one treasurer made no deposits for eleven months, and her members lost R90,000 ([TimesLive, Dec 2018](https://www.timeslive.co.za/news/south-africa/2018-12-19-stokvel-treasurer-charged-with-stealing-r90000-from-members/)).
+
+And it's big. NASASA estimates more than 11 million South Africans save in stokvels, around R50 billion a year ([EWN, Aug 2025](https://www.ewn.co.za/more-than-11-million-south-africans-are-members-of-stokvels-nasasa); [Daily News, Jul 2025](https://dailynews.co.za/news/south-africa/2025-07-27-stokvels-hold-billions-but-are-they-missing-the-bigger-financial-opportunity--national-savings-month)).
+
+### 2. Why does this still happen?
+Two reasons. One: every rand passes through one person, the treasurer. Two: the record of who paid and whose turn it is lives in a notebook or a chat. Whoever holds it can change it.
+
+### 3. The insight
+Stokvels don't have a savings problem. They have a trust problem. So the fix isn't a better bank account. It's taking the single point of trust out.
+
+### 4. The solution: Ayuuto
+Ayuuto works the way a stokvel already works, in a group chat.
+- **Answers reason one:** the money sits in a smart contract on Avalanche, not with a person. The pot can only go to the member whose turn it is.
+- **Answers reason two:** members agree the rules in the chat. AI (Gemini) turns the chat or a pasted contract into plain terms. Everyone taps Agree, and only then does the contract deploy. Every payment is a public record.
+
+The AI never writes contract code. It only fills a fixed, tested template, and members approve the terms first.
+
+### 5. How it scales
+There's no app to download, because it lives in a chat link and a QR code. Every group brings 10 to 20 members, and most members belong to more than one stokvel. Each new group spreads to the next through its own members. Pricing: [NUMBER: fee, e.g. R10 per member per cycle].
+
+### 6. Close
+The community decides the rules. The members approve them. The contract enforces them. Nomsa never has to just trust again.
+
+**Our ask:** [ASK: a pilot stokvel partner, mentorship, or funding].
+
+### Try it
+```
+npm install
+node server/platform.js
+```
+Open `http://localhost:3200`. Phones on the same Wi-Fi use the address the server prints. Flow: sign in, connect wallet, create a stokvel, share the QR invite, chat, type `propose`, everyone agrees, and the contract deploys and pays out.
+
+**Honest limits:** wallets are created and held by the server for now; members would sign from their own wallets in production. On-chain amounts are small test AVAX on Fuji, not rand. Without test AVAX in the team wallet, the deploy runs in a clearly marked simulation. Server data is in memory.
 
 ## The problem
 
